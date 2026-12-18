@@ -32,9 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
+
+# Prisma/AI tool skill sync directories
+.agents/
+.claude/
+.cursor/
+.devin/
 
 # typescript
 *.tsbuildinfo

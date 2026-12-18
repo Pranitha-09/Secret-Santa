@@ -1,0 +1,5 @@
+ALTER TABLE "admins"
+ADD COLUMN "authVersion" INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE "student_accounts"
+ADD COLUMN "authVersion" INTEGER NOT NULL DEFAULT 0;

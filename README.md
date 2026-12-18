@@ -1,4 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the Module 01 foundation for the Secret Santa 2026 application.
+
+## Setup
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `DATABASE_URL` to a PostgreSQL database.
+3. Set `AUTH_SECRET` before authentication is enabled.
+4. Run `npm install`.
+5. Run `npm run db:generate`.
 
 ## Getting Started
 

@@ -1,112 +1,225 @@
-import { CalendarDays, Gift, Sparkles } from "lucide-react";
-import { ChristmasBackground } from "@/components/shared/christmas-background";
-import { ChristmasOrnaments } from "@/components/shared/christmas-ornaments";
-import { GiftArtwork } from "@/components/shared/gift-artwork";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { FloatingGift } from "@/components/shared/floating-gift";
-import { FestiveButton } from "@/components/shared/festive-button";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  CalendarDays,
+  Gift,
+  LockKeyhole,
+  Sparkles,
+  UserRoundCheck,
+} from "lucide-react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { SnowGlobe } from "@/components/christmas/snow-globe";
+import { ScrollReveal } from "@/components/christmas/scroll-reveal";
+
+const steps = [
+  {
+    number: "01",
+    title: "Join the celebration",
+    description: "Find your name on the class roster and register to take part.",
+    icon: Gift,
+  },
+  {
+    number: "02",
+    title: "Wait for approval",
+    description: "Your registration is reviewed before the event draw begins.",
+    icon: UserRoundCheck,
+  },
+  {
+    number: "03",
+    title: "Receive your match",
+    description: "When registration closes, the Secret Santa draw is created automatically.",
+    icon: Sparkles,
+  },
+  {
+    number: "04",
+    title: "Prepare a surprise",
+    description: "Explore your recipient's wishlist and choose something thoughtful.",
+    icon: LockKeyhole,
+  },
+  {
+    number: "05",
+    title: "Reveal and celebrate",
+    description: "Open your private reveal and share a little seasonal joy.",
+    icon: CalendarDays,
+  },
+];
 
 export default function Home() {
   return (
     <>
-      <section className="enchanted-hero relative isolate min-h-[820px] overflow-hidden text-[#FFF9F0] lg:min-h-[860px]">
-        <ChristmasBackground variant="burgundy" atmosphere snow particles />
-        <ChristmasOrnaments />
-        <div className="mx-auto grid min-h-[820px] max-w-[1320px] items-center gap-2 px-5 pb-10 pt-28 sm:px-8 sm:pb-16 lg:min-h-[860px] lg:grid-cols-[1.05fr_.95fr] lg:pt-24">
-          <div className="hero-copy relative z-20 max-w-[700px]">
-            <p className="label text-[#D5B77C]">Secret Santa 2026 · The class invitation</p>
-            <h1 className="font-editorial mt-7 max-w-[680px] text-balance text-[54px] leading-[.96] tracking-[-0.045em] sm:text-[76px] lg:text-[88px]">
-              A season of
-              <span className="mt-2 block italic text-[#D5B77C]">thoughtful giving.</span>
+      <section className="santa-hero relative isolate overflow-hidden text-[#F8F1E7]">
+        <div className="hero-ambient hero-ambient-one" aria-hidden="true" />
+        <div className="hero-ambient hero-ambient-two" aria-hidden="true" />
+        <div className="hero-snow" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, index) => (
+            <span
+              key={index}
+              style={{
+                "--snow-index": index,
+                "--snow-left": `${(index * 47 + 7) % 100}%`,
+                "--snow-duration": `${14 + (index % 7) * 2}s`,
+                "--snow-delay": `${-((index * 3) % 19)}s`,
+              } as CSSProperties}
+            />
+          ))}
+        </div>
+        <div className="santa-hero-inner relative z-10 mx-auto grid max-w-[1360px] items-center gap-2 px-5 pb-12 pt-28 sm:px-8 sm:pb-16 lg:min-h-[850px] lg:grid-cols-[.94fr_1.06fr] lg:gap-0 lg:pb-10 lg:pt-24">
+          <div className="hero-copy relative z-20 max-w-[620px]">
+            <p className="hero-overline">
+              <span className="hero-overline-rule" />
+              Class Edition <span>·</span> Winter 2026
+            </p>
+            <h1 className="hero-title">
+              A little magic,
+              <span>made for giving.</span>
             </h1>
-            <p className="mt-7 max-w-[520px] text-[16px] leading-8 text-[#FFF9F0]/70 sm:text-lg">
-              One name, one meaningful surprise, and a little Christmas magic shared with the class.
+            <p className="hero-intro">
+              A name to keep, a gift chosen with care, and a Christmas tradition
+              made a little more special.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <FestiveButton href="/join">Join the Celebration</FestiveButton>
-              <FestiveButton href="/how-it-works" secondary>How It Works</FestiveButton>
+            <div className="hero-actions">
+              <Link className="hero-primary-link" href="/join">
+                Enter the celebration
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <Link className="hero-secondary-link" href="/login">
+                Participant login
+              </Link>
             </div>
+            <a className="hero-scroll-link" href="#the-tradition">
+              <span className="hero-scroll-icon">
+                <ArrowDown size={14} aria-hidden="true" />
+              </span>
+              Discover the tradition
+            </a>
           </div>
-          <div className="hero-wonderland relative z-10 mx-auto h-[310px] w-full max-w-[520px] sm:h-[430px] lg:h-[610px]">
-            <div className="hero-visual-frame" aria-hidden="true">
-              <span className="hero-frame-star hero-frame-star-one">✦</span>
-              <span className="hero-frame-star hero-frame-star-two">✧</span>
-              <span className="hero-frame-ornament hero-frame-ornament-one" />
-              <span className="hero-frame-ornament hero-frame-ornament-two" />
-              <span className="hero-frame-caption">A little joy · 2026</span>
-            </div>
-            <FloatingGift className="absolute bottom-[8%] left-[2%] sm:left-[8%]" />
-            <FloatingGift className="absolute right-[6%] top-[16%] scale-75" tone="gold" />
-            <div className="hero-gifts absolute bottom-[0] right-[3%]">
-              <GiftArtwork compact />
-            </div>
-          </div>
-        </div>
-        <div className="gold-line absolute bottom-0 inset-x-0" />
-      </section>
-
-      <section className="paper px-5 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[.82fr_1.18fr] lg:items-end">
-          <SectionHeading eyebrow="Our Christmas tradition" title="The quiet joy of a thoughtful surprise." />
-          <div className="border-l border-[#A9874F]/50 pl-7 sm:pl-10">
-            <p className="font-editorial text-[25px] leading-[1.45] text-[#421522]/82 sm:text-[31px]">
-              A small circle, a secret name, and the pleasure of choosing something meaningful for someone you know.
+          <div className="hero-globe-column relative z-10 mx-auto w-full max-w-[690px]">
+            <div className="globe-halo" aria-hidden="true" />
+            <p className="globe-edition-label" aria-hidden="true">
+              A keepsake of the season
             </p>
-            <p className="mt-5 max-w-[540px] leading-8 text-[#18212B]/65">
-              Join the class celebration, wait for the thoughtful match, and add your own bit of Christmas wonder to someone&apos;s season.
+            <SnowGlobe />
+          </div>
+        </div>
+        <div className="hero-bottom-rule" aria-hidden="true" />
+      </section>
+
+      <section id="the-tradition" className="tradition-section scroll-mt-12">
+        <ScrollReveal className="tradition-content mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[.78fr_1.22fr] lg:items-end lg:gap-20">
+          <div>
+            <p className="section-eyebrow">
+              <span>01</span> A class tradition
             </p>
+            <h2 className="tradition-title">
+              The loveliest gifts are the ones that feel <em>personal.</em>
+            </h2>
+          </div>
+          <div className="tradition-copy">
+            <p className="tradition-lead">
+              Secret Santa turns one familiar circle into a little season of
+              surprises.
+            </p>
+            <p>
+              Choose your name from the class roster, share a few ideas on your
+              wishlist, and wait for your private match. Then find something
+              that says, “I thought of you.”
+            </p>
+            <Link className="editorial-link" href="/event">
+              Learn about the event
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </ScrollReveal>
+      </section>
+
+      <section className="journey-section">
+        <div className="journey-inner mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
+          <ScrollReveal className="journey-heading max-w-[720px]">
+            <p className="section-eyebrow section-eyebrow-light">
+              <span>02</span> The little details
+            </p>
+            <h2 className="journey-title">
+              Five steps to a <em>thoughtful surprise.</em>
+            </h2>
+            <p className="journey-intro">
+              A simple, private way for our class to make the season brighter.
+            </p>
+          </ScrollReveal>
+          <div className="journey-grid mt-14">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <ScrollReveal
+                  key={step.number}
+                  className={`journey-card journey-card-${index + 1}`}
+                >
+                  <article>
+                    <div className="journey-card-top">
+                      <span className="journey-number">{step.number}</span>
+                      <Icon size={20} strokeWidth={1.4} aria-hidden="true" />
+                    </div>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#142D27] px-5 py-24 text-[#FFF9F0] sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-[1180px]">
-          <SectionHeading eyebrow="Three moments" title="From a name to a beautiful reveal." inverted />
-          <div className="mt-14 grid border-y border-[#D5B77C]/20 md:grid-cols-3">
-            {[
-              ["01", "Choose", "Select your name from the class roster."],
-              ["02", "Belong", "Wait for approval and the automatic match."],
-              ["03", "Surprise", "Reveal your person and prepare a gift."],
-            ].map(([number, title, copy], index) => (
-              <article key={number} className={`py-9 md:px-8 md:py-12 ${index ? "border-t border-[#D5B77C]/20 md:border-l md:border-t-0" : ""}`}>
-                <span className="font-editorial text-5xl italic text-[#D5B77C]">{number}</span>
-                <h3 className="font-editorial mt-12 text-3xl">{title}</h3>
-                <p className="mt-4 max-w-[280px] leading-7 text-[#FFF9F0]/58">{copy}</p>
-              </article>
-            ))}
-          </div>
+      <section className="evergreen-section relative isolate overflow-hidden">
+        <div className="evergreen-lights" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, index) => (
+            <span key={index} style={{ "--light-index": index } as React.CSSProperties} />
+          ))}
         </div>
+        <ScrollReveal className="evergreen-content relative z-10 mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_.8fr] lg:items-center lg:gap-20">
+          <div>
+            <p className="section-eyebrow section-eyebrow-light">
+              <span>03</span> Made to be shared
+            </p>
+            <h2 className="evergreen-title">
+              One small surprise.
+              <em>A little more wonder.</em>
+            </h2>
+          </div>
+          <div className="evergreen-note">
+            <Sparkles size={20} strokeWidth={1.3} aria-hidden="true" />
+            <p>
+              The magic is in the thought behind it: a favourite colour, a
+              well-loved hobby, or a note that makes someone smile.
+            </p>
+            <Link href="/how-it-works">
+              See how it works <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </ScrollReveal>
       </section>
 
-      <section className="bg-[#FFF9F0] px-5 py-24 sm:px-8 sm:py-28">
-        <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
-          <div className="relative min-h-[300px] overflow-hidden bg-[#421522] p-8 text-[#FFF9F0]">
-            <Sparkles className="text-[#D5B77C]" aria-hidden="true" />
-            <Gift className="absolute bottom-[-20px] right-[-10px] h-52 w-52 text-[#D5B77C]/12" strokeWidth={.7} aria-hidden="true" />
-            <p className="font-editorial mt-28 text-4xl leading-tight">Wrapped with<br /><em>good intention.</em></p>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2">
-            {[["A personal match", "A Secret Santa match created only for approved participants."], ["A private reveal", "Discover your recipient in a private, participant-only experience."], ["A flexible budget", "Gift guidelines will be shared when the event details are confirmed."], ["A shared tradition", "One thoughtful exchange that brings the class together."]].map(([title, copy]) => (
-              <article key={title} className="border-t border-[#421522]/15 pt-5">
-                <h3 className="font-editorial text-2xl text-[#421522]">{title}</h3>
-                <p className="mt-3 leading-7 text-[#18212B]/62">{copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative isolate px-5 py-24 text-center text-[#FFF9F0] sm:px-8 sm:py-28">
-        <ChristmasBackground variant="burgundy" />
-        <div className="mx-auto max-w-[850px]">
-          <CalendarDays className="mx-auto text-[#D5B77C]" aria-hidden="true" />
-          <p className="label mt-7 text-[#D5B77C]">The invitation</p>
-          <h2 className="font-editorial text-balance mx-auto mt-5 text-[48px] leading-[1.02] tracking-[-0.035em] sm:text-[68px]">Ready to make someone&apos;s Christmas?</h2>
-          <p className="mt-6 text-lg text-[#FFF9F0]/65">Your perfect little Christmas surprise starts here.</p>
-          <div className="mt-9">
-            <FestiveButton href="/join">Join the Celebration</FestiveButton>
-          </div>
-        </div>
+      <section className="invitation-section relative isolate overflow-hidden text-center">
+        <div className="invitation-glow" aria-hidden="true" />
+        <ScrollReveal className="invitation-content relative z-10 mx-auto max-w-[820px] px-5 py-24 sm:px-8 sm:py-32">
+          <p className="section-eyebrow section-eyebrow-light justify-center">
+            <span>04</span> The invitation
+          </p>
+          <h2>
+            Make a little room
+            <em>for Christmas magic.</em>
+          </h2>
+          <p>
+            Find your name, join the class celebration, and make someone&apos;s
+            season feel special.
+          </p>
+          <Link className="invitation-button" href="/join">
+            Join Secret Santa
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <Link className="invitation-login" href="/login">
+            Already registered? Sign in
+          </Link>
+        </ScrollReveal>
       </section>
     </>
   );

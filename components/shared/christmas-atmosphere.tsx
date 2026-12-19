@@ -8,6 +8,7 @@ export function ChristmasAtmosphere() {
   const pathname = usePathname();
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const isLandingPage = pathname === "/";
 
   useEffect(() => {
     const updateVisibility = () => setHidden(document.hidden);
@@ -27,7 +28,7 @@ export function ChristmasAtmosphere() {
   return (
     <>
       <div className={`christmas-atmosphere ${isPaused ? "motion-paused" : ""}`} aria-hidden="true">
-        <div className="enchanted-moon" />
+        {!isLandingPage && <div className="enchanted-moon" />}
         <div className="golden-stars">
           {Array.from({ length: 6 }, (_, index) => (
             <span key={index} style={{ "--star-index": index } as React.CSSProperties} />
@@ -51,7 +52,7 @@ export function ChristmasAtmosphere() {
         onClick={() => setPaused((value) => !value)}
         aria-label={paused ? "Resume decorative motion" : "Pause decorative motion"}
         aria-pressed={paused}
-        className="fixed bottom-5 left-5 z-[70] grid h-12 w-12 place-items-center rounded-full border border-[#D5B77C]/45 bg-[#421522]/90 text-[#D5B77C] shadow-[0_12px_30px_rgba(33,23,25,.22)] backdrop-blur-md transition-transform active:scale-95"
+        className="fixed bottom-5 left-5 z-[70] grid h-12 w-12 place-items-center rounded-full border border-[#D8BD88]/45 bg-[#650D18]/90 text-[#D8BD88] shadow-[0_12px_30px_rgba(33,23,25,.22)] backdrop-blur-md transition-transform active:scale-95"
       >
         {paused ? <Play size={16} /> : <Pause size={16} />}
       </button>

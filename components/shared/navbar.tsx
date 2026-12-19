@@ -19,6 +19,7 @@ export function Navbar() {
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
   const isDark = pathname === "/" || pathname === "/reveal";
+  const isLandingPage = pathname === "/";
   const isStudentArea = ["/dashboard", "/wishlist", "/reveal", "/change-password"].includes(pathname);
   const visibleLinks = isStudentArea
     ? [
@@ -53,7 +54,7 @@ export function Navbar() {
     <header className={`absolute inset-x-0 top-0 z-50 ${isDark ? "text-[#FFF9F0]" : "text-[#421522]"}`}>
       <nav aria-label="Primary navigation" className="mx-auto flex h-[88px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
         <Link href="/" aria-label="Secret Santa 2026, home" className="flex items-center gap-3">
-          <span className={`grid h-10 w-10 place-items-center rounded-full border ${isDark ? "border-[#D5B77C]/45" : "border-[#421522]/20"}`}>
+          <span className={`grid h-10 w-10 place-items-center rounded-full border ${isDark ? "border-[#D8BD88]/45" : "border-[#421522]/20"}`}>
             <Gift size={17} strokeWidth={1.5} aria-hidden="true" />
           </span>
           <span>
@@ -63,7 +64,7 @@ export function Navbar() {
         </Link>
         <div className="hidden items-center gap-7 lg:flex">
           {visibleLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={`relative py-3 text-[11px] font-bold tracking-[0.12em] transition-colors hover:text-[#A9874F] ${pathname === link.href ? "text-[#A9874F]" : ""}`}>
+            <Link key={link.href} href={link.href} className={`relative py-3 text-[11px] font-bold tracking-[0.12em] transition-colors ${isDark ? "hover:text-[#D8BD88]" : "hover:text-[#A9874F]"} ${pathname === link.href ? (isDark ? "text-[#D8BD88]" : "text-[#A9874F]") : ""}`}>
               {link.label}
             </Link>
           ))}
@@ -78,7 +79,7 @@ export function Navbar() {
               {loggingOut ? "Signing out…" : "Log out"}
             </button>
           ) : (
-            <Link href="/join" className={`min-h-11 px-5 flex items-center border text-[11px] font-bold tracking-[0.12em] transition-colors ${isDark ? "border-[#D5B77C]/70 hover:bg-[#D5B77C] hover:text-[#421522]" : "border-[#421522] bg-[#421522] text-[#FFF9F0] hover:bg-[#762D39]"}`}>
+            <Link href="/join" className={`min-h-11 px-5 flex items-center border text-[11px] font-bold tracking-[0.12em] transition-colors ${isDark ? "border-[#D8BD88]/70 hover:bg-[#D8BD88] hover:text-[#650D18]" : "border-[#421522] bg-[#421522] text-[#FFF9F0] hover:bg-[#762D39]"}`}>
               Join Secret Santa
             </Link>
           )}
@@ -88,7 +89,7 @@ export function Navbar() {
         </button>
       </nav>
       {open && (
-        <div className="absolute inset-x-3 top-[76px] max-h-[calc(100dvh-92px)] overflow-y-auto border border-[#D5B77C]/25 bg-[#421522] px-6 py-5 text-[#FFF9F0] shadow-2xl lg:hidden">
+        <div className={`absolute inset-x-3 top-[76px] max-h-[calc(100dvh-92px)] overflow-y-auto border border-[#D8BD88]/25 ${isLandingPage ? "bg-[#650D18]" : "bg-[#421522]"} px-6 py-5 text-[#FFF9F0] shadow-2xl lg:hidden`}>
           {visibleLinks.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="block border-b border-[#FFF9F0]/10 py-4 text-sm">{link.label}</Link>
           ))}

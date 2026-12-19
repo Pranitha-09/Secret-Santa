@@ -8,7 +8,7 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;
   return (
-    <footer className="bg-[#18212B] px-5 text-[#FFF9F0] sm:px-8">
+    <footer className="bg-[#073B20] px-5 text-[#FFF9F0] sm:px-8">
       <div className="mx-auto max-w-[1320px] py-12">
         <div className="flex flex-col gap-9 border-b border-[#FFF9F0]/10 pb-9 md:flex-row md:items-end md:justify-between">
           <div>

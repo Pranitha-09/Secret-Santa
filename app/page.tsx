@@ -94,7 +94,7 @@ export default function Home() {
               Discover the tradition
             </a>
           </div>
-          <div className="hero-globe-column relative z-10 mx-auto w-full max-w-[690px]">
+          <div className="hero-globe-column relative z-10 mx-auto w-full max-w-[640px]">
             <div className="globe-halo" aria-hidden="true" />
             <p className="globe-edition-label" aria-hidden="true">
               A keepsake of the season

@@ -620,11 +620,11 @@ textarea {
   top: 12%;
   left: 50%;
   z-index: -1;
-  width: 82%;
+  width: 78%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(250, 211, 155, .16), rgba(226, 167, 107, .065) 43%, transparent 70%);
-  filter: blur(7px);
+  background: radial-gradient(circle, rgba(250, 211, 155, .11), rgba(226, 167, 107, .04) 43%, transparent 70%);
+  filter: blur(10px);
   transform: translateX(-50%);
 }
 
@@ -651,7 +651,7 @@ textarea {
 .snow-globe-stage {
   position: relative;
   width: 100%;
-  height: clamp(420px, 44vw, 600px);
+  height: clamp(400px, 42vw, 565px);
   overflow: visible;
 }
 
@@ -1359,7 +1359,7 @@ textarea {
   }
 
   .snow-globe-stage {
-    height: clamp(320px, 98vw, 390px);
+    height: clamp(300px, 90vw, 360px);
   }
 
   .globe-controls {
